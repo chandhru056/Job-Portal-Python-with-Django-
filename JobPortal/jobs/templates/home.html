@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Available Jobs</h1>
+
+{% for job in jobs %}
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <h4>{{ job.title }}</h4>
+        <p>{{ job.company }}</p>
+
+        <a href="{% url 'job_detail' job.id %}">
+            View Details
+        </a>
+
+    </div>
+</div>
+
+{% endfor %}
+
+{% endblock %}
